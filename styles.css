@@ -1,0 +1,92 @@
+
+/* Custom variables already handled via Tailwind configuration in HTML script tag if needed, 
+   but we'll add custom animation and decorations here. */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #F7E6E6;
+}
+::-webkit-scrollbar-thumb {
+    background: #D06D6D;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #B85A5A;
+}
+
+/* No Scrollbar Utility */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Torn Paper Dividers */
+.torn-paper-top {
+    height: 40px;
+    background-color: #F7E6E6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0,100 L1000,100 L1000,0 C1000,0 950,50 900,20 C850,-10 800,40 750,20 C700,0 650,50 600,20 C550,-10 500,40 450,20 C400,0 350,50 300,20 C250,-10 200,40 150,20 C100,0 50,50 0,20 L0,100 Z' fill='%23FBEFEF'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    margin-bottom: -1px;
+}
+
+.torn-paper-bottom {
+    height: 40px;
+    background-color: #F7E6E6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1000,0 L1000,80 C950,110 900,60 850,80 C800,100 750,50 700,80 C650,110 600,60 550,80 C500,100 450,50 400,80 C350,110 300,60 250,80 C200,100 150,50 100,80 C50,110 0,60 0,80 L0,0 Z' fill='%23FBEFEF'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    margin-top: -1px;
+}
+
+.hero-gradient {
+    background: radial-gradient(circle at center, #FBEFEF 0%, #F7E6E6 100%);
+}
+
+.benefit-card, .pricing-card {
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(122, 58, 58, 0.08);
+}
+
+.pricing-card:hover {
+    box-shadow: 0 30px 60px rgba(122, 58, 58, 0.12);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+    .pricing-card {
+        margin-bottom: 2rem;
+    }
+}
